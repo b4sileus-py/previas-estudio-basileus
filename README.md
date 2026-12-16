@@ -9,6 +9,7 @@ Páginas de demonstração criadas pelo **Estúdio Basileus** e publicadas pelo 
 | [Carolina Miranda](carolina-miranda/) | Maquiadora e cabeleireira a domicílio | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/carolina-miranda/)** | — | [Ler](https://b4sileus-py.github.io/previas-estudio-basileus/carolina-miranda/sobre/) |
 | [Escola Designer de Unhas](escola-designer-unhas/) | Página de afiliado de curso online (portfólio) | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/escola-designer-unhas/)** | [Assistir](https://b4sileus-py.github.io/previas-estudio-basileus/escola-designer-unhas/video/) | [Ler](https://b4sileus-py.github.io/previas-estudio-basileus/escola-designer-unhas/sobre/) |
 | [Latos Mídia](latos-midia/) | Produção de conteúdo e comunicação para pequenos negócios (portfólio) | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/latos-midia/)** | [Assistir](https://b4sileus-py.github.io/previas-estudio-basileus/latos-midia/video/) | [Ler](https://b4sileus-py.github.io/previas-estudio-basileus/latos-midia/sobre/) |
+| [Luciana Caetano](luciana-caetano/) | Cabeleireira visagista em Brás de Pina | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/luciana-caetano/)** | — | — |
 
 > 📱 As páginas são pensadas primeiro para o celular. Abra o link no seu aparelho para ver como a cliente vê.
 
