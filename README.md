@@ -7,6 +7,7 @@ Páginas de demonstração criadas pelo **Estúdio Basileus** e publicadas pelo 
 | Prévia | Negócio | Abrir | Vídeo | Sobre a página |
 |---|---|---|---|---|
 | [Carolina Miranda](carolina-miranda/) | Maquiadora e cabeleireira a domicílio | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/carolina-miranda/)** | — | [Ler](https://b4sileus-py.github.io/previas-estudio-basileus/carolina-miranda/sobre/) |
+| [Dra. Cristiane de Azevedo](cristiane-azevedo/) | Advocacia criminal no Rio de Janeiro | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/cristiane-azevedo/)** | — | — |
 | [Escola Designer de Unhas](escola-designer-unhas/) | Página de afiliado de curso online (portfólio) | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/escola-designer-unhas/)** | [Assistir](https://b4sileus-py.github.io/previas-estudio-basileus/escola-designer-unhas/video/) | [Ler](https://b4sileus-py.github.io/previas-estudio-basileus/escola-designer-unhas/sobre/) |
 | [Latos Mídia](latos-midia/) | Produção de conteúdo e comunicação para pequenos negócios (portfólio) | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/latos-midia/)** | [Assistir](https://b4sileus-py.github.io/previas-estudio-basileus/latos-midia/video/) | [Ler](https://b4sileus-py.github.io/previas-estudio-basileus/latos-midia/sobre/) |
 | [Luciana Caetano](luciana-caetano/) | Cabeleireira visagista em Brás de Pina | **[Ver a página](https://b4sileus-py.github.io/previas-estudio-basileus/luciana-caetano/)** | — | — |
