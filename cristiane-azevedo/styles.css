@@ -110,6 +110,17 @@ main,.barra,.rodape{position:relative;z-index:1}
 @media(hover:hover){.botao:hover{background:var(--ouro-claro)}.botao:hover::before{opacity:1}}
 @media(max-width:520px){.abertura .botao{justify-self:stretch}}
 
+/* Letreiro das frentes: faixa contínua e lenta, sem JavaScript */
+.letreiro{position:relative;z-index:1;overflow:hidden;border-block:1px solid var(--borda);padding:clamp(14px,2.2vh,20px) 0;margin:clamp(4px,2vh,24px) 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.letreiro__trilho{display:flex;width:max-content}
+.letreiro__grupo{display:flex;flex:none;margin:0;padding:0;list-style:none}
+.letreiro__grupo li{display:flex;align-items:center;white-space:nowrap;font:400 clamp(1.05rem,.95rem + .55vw,1.4rem)/1.2 var(--serifa);letter-spacing:.09em;text-transform:uppercase;color:var(--ouro);text-shadow:0 0 18px rgba(197,164,114,.28)}
+.letreiro__grupo li::after{content:"";flex:none;width:6px;height:6px;margin:0 clamp(22px,3vw,40px);background:var(--ouro);transform:rotate(45deg);opacity:.75}
+/* 55 s por volta: ritmo de leitura, não de letreiro de jornal. Pausa ao passar o mouse. */
+.anima .letreiro__trilho{animation:letreiro 55s linear infinite;will-change:transform}
+@media(hover:hover){.letreiro:hover .letreiro__trilho{animation-play-state:paused}}
+@keyframes letreiro{to{transform:translateX(-50%)}}
+
 /* 2. Onde eu atuo */
 .atuo{max-width:var(--largura);margin:0 auto;padding:clamp(48px,10vh,120px) var(--margem);display:grid;gap:clamp(28px,5vh,48px)}
 .frentes{display:grid;gap:16px}
@@ -249,6 +260,57 @@ main,.barra,.rodape{position:relative;z-index:1}
 @media(hover:hover){.canal a:hover{background-size:100% 1px}}
 .canal__mapa{display:block;margin-top:6px;font:600 1rem var(--sans);color:var(--ouro-papel)}
 .contato__nota{margin-top:clamp(32px,6vh,56px);max-width:var(--largura)!important}
+
+
+/* 7. Fecho: o monograma se desenha em ouro sobre a noite, como assinatura final */
+.fecho{position:relative;z-index:1;overflow:hidden;isolation:isolate;background:radial-gradient(70% 55% at 50% 38%,rgba(197,164,114,.13),transparent 70%),linear-gradient(180deg,var(--marinho),var(--abissal) 70%);padding:clamp(72px,14vh,160px) var(--margem) clamp(72px,12vh,140px);text-align:center}
+.fecho__interno{max-width:720px;margin:0 auto;display:grid;justify-items:center;gap:clamp(14px,2.4vh,22px)}
+
+/* Monograma com o aro de 24 marcas da cena das 24 horas em volta */
+.fecho__marca{position:relative;width:clamp(240px,40vw,340px);aspect-ratio:1;display:grid;place-items:center;margin-bottom:clamp(6px,2vh,18px)}
+.fecho__aro{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fecho__aro circle{fill:none;stroke:var(--borda);stroke-width:1}
+.fecho__aro line{stroke:var(--ouro);stroke-width:1.5;opacity:.45}
+.fecho__aro line.maior{stroke-width:2.5;opacity:.85}
+.fecho__selo{position:relative;width:58%;height:auto;overflow:visible;filter:drop-shadow(0 0 18px rgba(197,164,114,.35))}
+.fecho__traco{fill:var(--ouro);stroke:var(--ouro-claro);stroke-width:9;fill-rule:evenodd}
+.fecho__luz{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(222,194,146,.28),transparent 70%);opacity:.6;z-index:-1}
+
+.fecho__nome{font:400 clamp(2.2rem,1.4rem + 3.4vw,4rem)/1.05 var(--serifa);letter-spacing:.01em;color:var(--texto);text-wrap:balance}
+.fecho__nome .letra{display:inline-block}
+.fecho__area{font:600 .875rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
+.fecho__oab{font:500 1rem var(--sans);color:var(--apoio)}
+
+/* Botão com a luz dourada girando por trás */
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+.fecho__acao{position:relative;display:inline-grid;margin-top:clamp(12px,3vh,28px);border-radius:99px;isolation:isolate}
+.fecho__acao::before,.fecho__acao::after{content:"";position:absolute;inset:-3px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--giro),transparent 0deg,transparent 200deg,rgba(222,194,146,.25) 250deg,#F6E3B8 315deg,var(--ouro-claro) 335deg,transparent 360deg)}
+.fecho__acao::after{inset:-14px;filter:blur(18px);opacity:.85}
+.anima .fecho__acao::before,.anima .fecho__acao::after{animation:fecho-giro 3.6s linear infinite}
+@keyframes fecho-giro{to{--giro:360deg}}
+.parado .fecho__acao::before,.parado .fecho__acao::after{background:rgba(222,194,146,.35)}
+.parado .fecho__acao::after{opacity:.4}
+.fecho__acao .botao{justify-self:stretch;min-height:60px;padding:18px 30px;font-size:1.0625rem;box-shadow:0 0 0 1px rgba(8,24,34,.6)}
+@media(max-width:520px){.fecho__acao{width:100%}}
+
+/* Entradas (só com movimento) */
+.anima .fecho [data-fecho-entra]{opacity:0}
+.parado .fecho [data-fecho-entra]{opacity:1!important;transform:none!important}
+
+/* Voltar ao topo: um mostrador pequeno; o anel enche com a rolagem e a seta é o ponteiro */
+.voltar{position:fixed;z-index:31;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:52px;height:52px;padding:0;border:0;border-radius:50%;background:rgba(8,24,34,.9);color:var(--ouro-claro);cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 30px -14px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .45s var(--curva-saida),visibility 0s .45s}
+.voltar.visivel{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .45s var(--curva-saida),visibility 0s}
+.voltar svg{width:100%;height:100%;overflow:visible}
+.voltar__trilho,.voltar__anel{fill:none;stroke-width:2.5}
+.voltar__trilho{stroke:var(--borda)}
+.voltar__anel{stroke:var(--ouro);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;stroke-dasharray:131.95;stroke-dashoffset:131.95}
+.voltar__seta{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--curva-saida)}
+.voltar:active{transform:scale(.92)}
+@media(hover:hover){.voltar:hover .voltar__seta{transform:translateY(-3px)}.voltar:hover{color:var(--ouro)}}
+@media(min-width:900px){.voltar{right:28px;bottom:92px}}
+/* Sem o botão flutuante na tela, o "voltar" desce para o canto */
+.voltar.sozinho{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:900px){.voltar.sozinho{bottom:28px}}
 
 /* Botão fixo no celular */
 .fixo{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:99px;background:rgba(8,24,34,.92);border:1px solid var(--ouro);color:var(--ouro-claro);font:600 1rem var(--sans);text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 18px 40px -18px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(140%);transition:transform .45s var(--curva-saida),opacity .35s,visibility 0s .45s}

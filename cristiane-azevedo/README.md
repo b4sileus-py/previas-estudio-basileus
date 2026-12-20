@@ -21,18 +21,21 @@
 | Parte | O que acontece |
 |---|---|
 | 🌙 Abertura | O monograma CA se desenha como uma assinatura, o selo do plantão 24h pulsa e o botão do WhatsApp brilha |
+| 〰️ Letreiro | As frentes de atuação passam devagar numa faixa dourada, de ponta a ponta |
 | 🗂️ Quando alguém é detido | As quatro frentes de atuação, numeradas de 01 a 04, com profundidade e luz |
 | 🕛 As primeiras 24 horas | A tela prende no relógio: o ponteiro anda, os passos previstos em lei acendem e a balança da Justiça se ilumina |
 | 🛡️ Habeas corpus | Um cartão em 3D lembra que, se a prisão for ilegal, cabe habeas corpus a qualquer momento |
 | 👩🏾‍⚖️ Quem atende | A Dra. Cristiane de beca, com o nome dela e o monograma bem suaves ao fundo |
 | ❓ Perguntas | O que as famílias costumam perguntar, uma resposta por vez |
 | 📍 Contato | WhatsApp, e-mail, endereço com mapa e OAB, com a figura da Justiça ao fundo |
+| ✒️ Fecho | O monograma se desenha em ouro dentro do aro de 24 horas, o nome entra letra a letra e uma luz dourada gira atrás do botão |
 
 ## 📱 Como ver melhor
 
 - Abra no **celular**. A página foi pensada primeiro para ele.
 - **Role devagar** no relógio das 24 horas: o ponteiro acompanha o seu dedo.
 - No computador, passe o mouse sobre os cartões para ver a inclinação em 3D.
+- O botão redondo no canto **volta ao topo**; o anel dourado mostra quanto da página já passou.
 - No topo dá para **desligar o movimento**.
 
 ## ♿ Cuidados

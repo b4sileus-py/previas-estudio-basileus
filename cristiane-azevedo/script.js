@@ -77,6 +77,40 @@
     setTimeout(() => assinatura.classList.remove('carimba'), 1300);
   });
 
+  /* Fecho: aro de 24 marcas (o mesmo desenho do mostrador da cena) e nome dividido em letras. */
+  $('[data-fecho-marcas]').innerHTML = Array.from({ length: 24 }, (_, i) => {
+    const a = (i * 15 - 90) * Math.PI / 180, maior = i % 6 === 0;
+    const r1 = maior ? 176 : 184, r2 = 192;
+    const p = r => [(200 + r * Math.cos(a)).toFixed(1), (200 + r * Math.sin(a)).toFixed(1)];
+    const [x1, y1] = p(r1), [x2, y2] = p(r2);
+    return `<line class="${maior ? 'maior' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  }).join('');
+  const nomeFecho = $('[data-fecho-nome]');
+  nomeFecho.setAttribute('aria-label', nomeFecho.textContent);
+  nomeFecho.innerHTML = nomeFecho.textContent.split(' ').map(p =>
+    `<span style="display:inline-block;white-space:nowrap" aria-hidden="true">${[...p].map(l => `<span class="letra">${l}</span>`).join('')}</span>`
+  ).join(' ');
+
+  /* Voltar ao topo: aparece depois da primeira tela; o anel enche conforme a página passa. */
+  const voltar = $('[data-voltar]');
+  const anelVoltar = $('[data-voltar-anel]');
+  const atualizaVoltar = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    anelVoltar.style.strokeDashoffset = (131.95 * (1 - p)).toFixed(2);
+    voltar.classList.toggle('visivel', scrollY > innerHeight * 0.9);
+    voltar.classList.toggle('sozinho', !fixo.classList.contains('visivel'));
+  };
+  addEventListener('scroll', atualizaVoltar, { passive: true });
+  atualizaVoltar();
+  voltar.addEventListener('click', () => {
+    if (lenis) lenis.scrollTo(0, { duration: 1.6 });
+    else scrollTo({ top: 0, behavior: 'auto' });
+    const topo = document.getElementById('topo');
+    topo.setAttribute('tabindex', '-1');
+    topo.focus({ preventScroll: true });
+  });
+
   /* ---------- Movimento ---------- */
   gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, SplitText);
   const cena = $('[data-cena]');
@@ -189,6 +223,18 @@
       /* A Justiça desenhada sobe devagar ao fundo do contato. */
       gsap.fromTo('[data-justica]', { y: 80 }, { y: 0, ease: 'none',
         scrollTrigger: { trigger: '.contato', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+      /* Fecho: o aro se fecha, o monograma se desenha em ouro e o nome entra letra a letra. */
+      gsap.timeline({ scrollTrigger: { trigger: '.fecho', start: 'top 62%', once: true } })
+        .fromTo('[data-fecho-circulo]', { drawSVG: '0%' }, { drawSVG: '100%', duration: 1.4, ease: 'power2.inOut' }, 0)
+        .from('[data-fecho-marcas] line', { opacity: 0, duration: 0.3, stagger: 0.035 }, 0.1)
+        .fromTo('[data-fecho-traco]', { drawSVG: '0%', fillOpacity: 0 }, { drawSVG: '100%', duration: 2.2, ease: 'power2.inOut' }, 0.2)
+        .to('[data-fecho-traco]', { fillOpacity: 1, duration: 0.9, ease: 'power2.out' }, 1.8)
+        .fromTo('[data-fecho-luz]', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'power3.out' }, 1.9)
+        .set('.fecho__nome', { opacity: 1 }, 2)
+        .fromTo('.fecho__nome .letra', { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7, stagger: 0.03, ease: 'power3.out' }, 2)
+        .fromTo('.fecho__area, .fecho__oab', { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, 2.5)
+        .fromTo('.fecho__acao', { y: 18, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, 2.75);
 
       /* Inclinação 3D dos blocos e do card do habeas, só com mouse. */
       if (comMouse.matches) {
