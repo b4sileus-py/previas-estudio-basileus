@@ -74,7 +74,8 @@
   const assinatura = $('[data-assinatura]');
   assinatura.addEventListener('click', () => {
     assinatura.classList.remove('carimba'); void assinatura.offsetWidth; assinatura.classList.add('carimba');
-    setTimeout(() => assinatura.classList.remove('carimba'), 1300);
+    /* na versão 2 a coroa vira rubrica (traço + sublinhado), um pouco mais longa */
+    setTimeout(() => assinatura.classList.remove('carimba'), raiz.hasAttribute('data-v2') ? 2200 : 1300);
   });
 
   /* Fecho: aro de 24 marcas (o mesmo desenho do mostrador da cena) e nome dividido em letras. */

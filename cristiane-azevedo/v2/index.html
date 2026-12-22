@@ -70,6 +70,18 @@
   .cena.viva.dossie .passo,.cena.viva.dossie .passo.ativo{opacity:var(--po,0)!important;visibility:visible;transition:none;background:linear-gradient(165deg,#163a52,#0F2B3C 70%);box-shadow:0 -1px 0 rgba(197,164,114,.18) inset,0 18px 30px -22px rgba(0,0,0,.9);will-change:transform,opacity}
   .cena.viva.dossie .passo::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;border-radius:2px;background:linear-gradient(var(--ouro-claro),var(--ouro));box-shadow:0 0 16px 2px rgba(222,194,146,.65);opacity:var(--pulso,0);pointer-events:none}
 }
+/* Assinatura do estúdio (versão 2): a coroa se redesenha como rubrica de caneta e um filete dourado a sublinha */
+.assinatura>span:last-child{position:relative}
+.assinatura>span:last-child::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:linear-gradient(90deg,var(--ouro-claro),var(--ouro) 70%,transparent);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
+.anima .assinatura.carimba .assinatura__coroa,.anima .assinatura.carimba .assinatura__selo{animation:none}
+.anima .assinatura.carimba .c-coroa{stroke-dasharray:90;animation:rubrica-coroa 1.15s cubic-bezier(.45,0,.2,1) both}
+.anima .assinatura.carimba .c-base{stroke-dasharray:26;animation:rubrica-base .5s cubic-bezier(.3,0,.2,1) .95s both}
+.anima .assinatura.carimba>span:last-child::after{animation:rubrica-filete 2.1s var(--curva-saida) .7s both}
+.anima .assinatura.carimba .assinatura__coroa{animation:rubrica-brilho 2.1s ease-out both}
+@keyframes rubrica-coroa{0%{stroke-dashoffset:90}100%{stroke-dashoffset:0}}
+@keyframes rubrica-base{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes rubrica-filete{0%{transform:scaleX(0);opacity:1}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes rubrica-brilho{0%,55%{filter:none}70%{filter:drop-shadow(0 0 6px rgba(222,194,146,.9))}100%{filter:none}}
 .quem__sub{font:600 1rem/1.4 var(--sans);letter-spacing:.02em}
 </style>
 <script>
@@ -333,7 +345,7 @@
 <script defer src="../vendor/DrawSVGPlugin.min.js"></script>
 <script defer src="../vendor/SplitText.min.js"></script>
 <script defer src="../vendor/lenis.min.js"></script>
-<script defer src="script.js?v=8"></script>
+<script defer src="script.js?v=9"></script>
 <script>
 /* Versão 2: mensagens prontas por situação (seção de contato e botão fixo).
    O visitante escolhe a situação; o texto já pede o que a advogada precisa saber primeiro. */
