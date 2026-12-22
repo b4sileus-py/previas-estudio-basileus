@@ -33,6 +33,35 @@
 .mapa-botao{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid rgba(197,164,114,.55);border-radius:99px;color:var(--ouro-claro);font:600 .95rem/1 var(--sans);text-decoration:none;white-space:nowrap;transition:background-color .3s,border-color .3s}
 .mapa-botao svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
 .mapa-botao:hover,.mapa-botao:focus-visible{background:rgba(197,164,114,.12);border-color:var(--ouro)}
+.escolha{display:grid;gap:14px;margin-top:4px}
+.escolha__pergunta{font:600 1.0625rem/1.4 var(--sans);color:var(--tinta-papel)}
+.escolha__pergunta span{display:block;font-weight:500;font-size:.98rem;color:var(--nota-papel)}
+.escolha__opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.escolha__opcao{min-height:46px;padding:10px 18px;border-radius:99px;border:1px solid var(--fio-papel);background:rgba(255,255,255,.45);color:var(--tinta-papel);font:600 .98rem/1.25 var(--sans);cursor:pointer;text-align:left;transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--curva-saida)}
+@media(hover:hover){.escolha__opcao:hover{border-color:var(--ouro-papel);background:#fff}}
+.escolha__opcao:active{transform:scale(.97)}
+.escolha__opcao[aria-checked="true"]{background:var(--tinta-papel);border-color:var(--tinta-papel);color:var(--ouro-claro)}
+.escolha__previa{position:relative;padding:14px 18px 16px;border-radius:4px 16px 16px 16px;background:#fff;border:1px solid var(--fio-papel);box-shadow:0 12px 28px -20px rgba(13,31,43,.45)}
+.escolha__rotulo{display:block;font:600 .78rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-papel);margin-bottom:8px}
+.escolha__previa p{font-size:1.02rem;line-height:1.55;color:var(--texto-papel);max-width:none}
+.escolha__previa p.troca{animation:previa-troca .45s var(--curva-saida)}
+@keyframes previa-troca{from{opacity:.2;transform:translateY(6px)}}
+.folha{width:min(560px,100%);max-height:88dvh;margin:auto auto 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border:1px solid var(--ouro);border-bottom:0;border-radius:20px 20px 0 0;background:var(--abissal);color:var(--texto);overflow:auto}
+.folha::backdrop{background:rgba(4,12,18,.72);backdrop-filter:blur(3px)}
+.folha[open]{animation:folha-sobe .45s var(--curva-saida)}
+@keyframes folha-sobe{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.folha{margin:auto;border-bottom:1px solid var(--ouro);border-radius:20px;padding:28px}}
+.folha__topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.folha__titulo{font:400 1.6rem/1.2 var(--serifa)}
+.folha__fechar{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--borda);background:transparent;color:var(--ouro-claro);font:400 1.6rem/1 var(--sans);cursor:pointer}
+.folha__sub{margin:8px 0 16px;color:var(--apoio);font-size:1rem;line-height:1.5}
+.folha__lista{display:grid;gap:10px;list-style:none;padding:0;margin:0}
+.folha__opcao{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:12px 20px;border-radius:14px;border:1px solid var(--borda);background:rgba(22,56,77,.55);color:var(--texto);font:600 1.05rem/1.3 var(--sans);text-decoration:none;transition:background-color .25s,border-color .25s}
+.folha__opcao span:last-child{color:var(--ouro)}
+@media(hover:hover){.folha__opcao:hover{border-color:var(--ouro);background:rgba(22,56,77,.9)}}
+.folha__opcao:active{background:rgba(197,164,114,.16)}
+.folha__nota{margin-top:14px;font-size:.92rem;color:var(--apoio);text-align:center}
+@media (prefers-reduced-motion:reduce){.folha[open],.escolha__previa p.troca{animation:none}}
 .quem__sub{font:600 1rem/1.4 var(--sans);letter-spacing:.02em}
 </style>
 <script>
@@ -234,8 +263,13 @@
       <div class="contato__texto">
         <p class="rotulo" data-entra>Escritório e contato</p>
         <h2 class="titulo-secao" id="contato-titulo" data-entra>Se alguém próximo foi detido, fale comigo.</h2>
-        <a class="botao botao--escuro cta" data-brilho href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener"><span>Falar com a Dra. Cristiane no WhatsApp</span></a>
-        <p class="cta-nota">Resposta rápida · Atendimento sigiloso</p>
+        <div class="escolha" data-escolha>
+          <p class="escolha__pergunta" id="escolha-pergunta">Qual é a situação? <span>Toque em uma e a mensagem fica pronta.</span></p>
+          <div class="escolha__opcoes" role="radiogroup" aria-labelledby="escolha-pergunta"><button type="button" class="escolha__opcao" role="radio" aria-checked="false" data-situacao="flagrante">Alguém foi preso agora</button><button type="button" class="escolha__opcao" role="radio" aria-checked="false" data-situacao="custodia">Vai ter audiência de custódia</button><button type="button" class="escolha__opcao" role="radio" aria-checked="false" data-situacao="intimacao">Recebi uma intimação</button><button type="button" class="escolha__opcao" role="radio" aria-checked="false" data-situacao="liberdade">Pedido de liberdade</button><button type="button" class="escolha__opcao" role="radio" aria-checked="false" data-situacao="outro">Outro assunto criminal</button></div>
+          <div class="escolha__previa"><span class="escolha__rotulo">Mensagem que vai no WhatsApp</span><p data-previa aria-live="polite">Olá, Dra. Cristiane. Preciso de orientação sobre um caso criminal.</p></div>
+        </div>
+        <a class="botao botao--escuro cta" data-brilho data-envia href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener"><span>Enviar no WhatsApp</span></a>
+        <p class="cta-nota">Você pode mudar o texto antes de enviar · Atendimento sigiloso</p>
       </div>
       <ul class="canais" role="list">
         <li class="canal" data-canal><span class="canal__rotulo">WhatsApp</span><a href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener">(21) 96483-3506</a></li>
@@ -266,7 +300,15 @@
   </section>
 </main>
 
-<a class="fixo" data-fixo tabindex="-1" aria-hidden="true" href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener" aria-label="Falar com a Dra. Cristiane no WhatsApp"><svg class="fixo__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.4 18.7z"/></svg><span>WhatsApp da Dra. Cristiane</span></a>
+<a class="fixo" data-fixo data-abre-escolha tabindex="-1" aria-hidden="true" href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener" aria-label="Falar com a Dra. Cristiane no WhatsApp"><svg class="fixo__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l1.3-3.9A8 8 0 1 1 8.4 18.7z"/></svg><span>WhatsApp da Dra. Cristiane</span></a>
+
+<!-- Versão 2: o botão fixo abre a escolha da situação; cada opção já abre o WhatsApp com a mensagem pronta -->
+<dialog class="folha" data-folha aria-labelledby="folha-titulo">
+  <div class="folha__topo"><p class="folha__titulo" id="folha-titulo">Qual é a situação?</p><button type="button" class="folha__fechar" data-folha-fechar aria-label="Fechar">×</button></div>
+  <p class="folha__sub">Toque em uma opção. O WhatsApp abre com a mensagem pronta, e você pode mudar o texto antes de enviar.</p>
+  <ul class="folha__lista" role="list"><li><a class="folha__opcao" data-situacao-link="flagrante" href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener"><span>Alguém foi preso agora</span><span aria-hidden="true">→</span></a></li><li><a class="folha__opcao" data-situacao-link="custodia" href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener"><span>Vai ter audiência de custódia</span><span aria-hidden="true">→</span></a></li><li><a class="folha__opcao" data-situacao-link="intimacao" href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener"><span>Recebi uma intimação</span><span aria-hidden="true">→</span></a></li><li><a class="folha__opcao" data-situacao-link="liberdade" href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener"><span>Pedido de liberdade</span><span aria-hidden="true">→</span></a></li><li><a class="folha__opcao" data-situacao-link="outro" href="https://wa.me/5521964833506?text=Ol%C3%A1%2C%20Dra.%20Cristiane.%20Preciso%20de%20orienta%C3%A7%C3%A3o%20sobre%20um%20caso%20criminal." target="_blank" rel="noopener"><span>Outro assunto criminal</span><span aria-hidden="true">→</span></a></li></ul>
+  <p class="folha__nota">Atendimento sigiloso · OAB/RJ 268.425</p>
+</dialog>
 
 <!-- Voltar ao topo: um pequeno mostrador; o anel enche com a rolagem e a seta é o ponteiro -->
 <button class="voltar" type="button" data-voltar aria-label="Voltar ao início da página">
@@ -284,5 +326,52 @@
 <script defer src="../vendor/SplitText.min.js"></script>
 <script defer src="../vendor/lenis.min.js"></script>
 <script defer src="script.js?v=7"></script>
+<script>
+/* Versão 2: mensagens prontas por situação (seção de contato e botão fixo).
+   O visitante escolhe a situação; o texto já pede o que a advogada precisa saber primeiro. */
+(() => {
+  const NUM = '5521964833506';
+  const MSG = {
+    flagrante: 'Olá, Dra. Cristiane. Uma pessoa próxima foi presa em flagrante agora e preciso de orientação. Posso te dizer em qual delegacia ela está e desde que horas?',
+    custodia: 'Olá, Dra. Cristiane. Uma pessoa próxima foi presa e vai passar pela audiência de custódia. Preciso de orientação. Posso te passar os dados dela?',
+    intimacao: 'Olá, Dra. Cristiane. Recebi uma intimação da delegacia e gostaria de orientação antes de comparecer. Posso te enviar uma foto do documento?',
+    liberdade: 'Olá, Dra. Cristiane. Uma pessoa próxima está presa e quero entender se é possível pedir a liberdade dela. Posso te contar o caso?',
+    outro: 'Olá, Dra. Cristiane. Preciso de orientação sobre um caso criminal.'
+  };
+  const link = k => `https://wa.me/${NUM}?text=${encodeURIComponent(MSG[k])}`;
+
+  const escolha = document.querySelector('[data-escolha]');
+  const envia = document.querySelector('[data-envia]');
+  const previa = document.querySelector('[data-previa]');
+  const opcoes = [...document.querySelectorAll('[data-situacao]')];
+  const marca = k => {
+    opcoes.forEach(o => o.setAttribute('aria-checked', String(o.dataset.situacao === k)));
+    previa.textContent = MSG[k];
+    previa.classList.remove('troca'); void previa.offsetWidth; previa.classList.add('troca');
+    envia.href = link(k);
+  };
+  opcoes.forEach((o, i) => {
+    o.addEventListener('click', () => marca(o.dataset.situacao));
+    o.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = opcoes[(i + d + opcoes.length) % opcoes.length];
+      n.focus(); marca(n.dataset.situacao);
+    });
+  });
+
+  document.querySelectorAll('[data-situacao-link]').forEach(a => { a.href = link(a.dataset.situacaoLink); });
+  const folha = document.querySelector('[data-folha]');
+  const abre = document.querySelector('[data-abre-escolha]');
+  if (folha && abre && typeof folha.showModal === 'function') {
+    abre.addEventListener('click', e => { e.preventDefault(); folha.showModal(); });
+    folha.querySelector('[data-folha-fechar]').addEventListener('click', () => folha.close());
+    folha.addEventListener('click', e => { if (e.target === folha) folha.close(); });
+    folha.querySelectorAll('.folha__opcao').forEach(a => a.addEventListener('click', () => setTimeout(() => folha.close(), 300)));
+  }
+})();
+</script>
+
 </body>
 </html>
