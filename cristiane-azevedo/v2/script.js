@@ -117,7 +117,7 @@
   const passos = $$('[data-passo]');
   const hora = $('[data-hora]');
   const limites = [0, 0.25, 0.5, 0.75];
-  let lenis = null, ctx = null, titulo = null;
+  let lenis = null, ctx = null, titulo = null, dossie = null;
   const raf = t => lenis && lenis.raf(t * 1000);
 
   const marcaPassos = p => {
@@ -158,7 +158,7 @@
         titulo = SplitText.create('[data-titulo]', { type: 'lines,words', mask: 'lines', linesClass: 'linha' });
         gsap.from(titulo.words, {
           yPercent: 110, duration: 0.9, stagger: 0.05, ease: 'power4.out',
-          onComplete: () => { titulo.revert(); titulo = null; }
+          onComplete: () => { if (titulo) { titulo.revert(); titulo = null; } }
         });
       });
       /* O texto de apoio e o botão não esperam as fontes: aparecem logo (orçamento de 2,5 s). */
@@ -202,6 +202,34 @@
         /* A balança, apagada no começo, acende em ouro conforme as horas passam. */
         .fromTo('[data-balanca]', { opacity: 0.18 }, { opacity: 1, duration: 1, ease: 'power1.in' }, 0)
         .fromTo('[data-balanca-luz]', { opacity: 0 }, { opacity: 0.55, duration: 0.5, ease: 'power2.in' }, 0.5);
+
+      /* Versão 2, só no celular: os passos viram um dossiê. A cada passo, a folha atual recua para trás
+         e a próxima desliza de baixo por cima dela; folhas de dois passos atrás somem. Tudo fica na mesma
+         linha do tempo do ponteiro, então a troca acompanha o relógio e o contador. */
+      if (document.documentElement.hasAttribute('data-v2')) {
+        dossie = gsap.matchMedia();
+        dossie.add('(max-width: 899px)', () => {
+          cena.classList.add('dossie');
+          gsap.set(passos, { transformOrigin: '50% 0%', zIndex: i => i + 1, force3D: true });
+          gsap.set(passos, { '--po': i => (i === 0 ? 1 : 0), '--pulso': 0, y: i => (i === 0 ? 0 : 28), scale: 1 });
+          const janela = 0.09;
+          [1, 2, 3].forEach(k => {
+            const t0 = limites[k] - janela / 2;
+            tl.fromTo(passos[k - 1], { '--po': 1, scale: 1, y: 0 },
+                { '--po': 0.35, scale: 0.95, y: -12, duration: janela, ease: 'power2.inOut' }, t0)
+              .fromTo(passos[k], { y: 28 }, { y: 0, duration: janela, ease: 'power3.out' }, t0)
+              /* a folha nova fica opaca na primeira metade, para o texto da anterior não transparecer */
+              .fromTo(passos[k], { '--po': 0 }, { '--po': 1, duration: janela * 0.5, ease: 'power2.out' }, t0)
+              .fromTo(passos[k], { '--pulso': 0 }, { '--pulso': 1, duration: janela * 0.45, ease: 'power1.out' }, t0 + janela * 0.35)
+              .to(passos[k], { '--pulso': 0, duration: janela * 0.6, ease: 'power1.in' }, t0 + janela * 0.8);
+            if (k >= 2) tl.fromTo(passos[k - 2], { '--po': 0.35 }, { '--po': 0, duration: janela, ease: 'power1.out' }, t0);
+          });
+          /* Enquanto a cena está presa, o botão de voltar ao topo sai do canto para não cobrir a folha. */
+          const presa = ScrollTrigger.create({ trigger: cena, start: 'top top', end: () => `+=${1.7 * innerHeight}`,
+            onToggle: s => raiz.classList.toggle('cena-presa', s.isActive) });
+          return () => { cena.classList.remove('dossie'); raiz.classList.remove('cena-presa'); presa.kill(); };
+        });
+      }
 
       /* Card do habeas corpus: entra em profundidade depois do relógio. */
       gsap.fromTo('[data-habeas]', { opacity: 0, y: 60, rotationX: 22, scale: 0.94 },
@@ -282,6 +310,7 @@
   }
 
   function desligar() {
+    if (dossie) { dossie.revert(); dossie = null; }
     if (ctx) { ctx.revert(); ctx = null; }
     if (titulo) { titulo.revert(); titulo = null; }
     if (lenis) { gsap.ticker.remove(raf); lenis.destroy(); lenis = null; }
