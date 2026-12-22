@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-v2>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -29,6 +29,10 @@
 /* o título da versão 2 é mais longo: um pouco menor no celular para o botão continuar na primeira tela */
 @media(max-width:600px){.abertura__titulo{font-size:clamp(2.05rem,8.6vw,2.5rem)}}
 @media(min-width:900px){.abertura__titulo{font-size:clamp(3rem,1.4rem + 2.6vw,4rem)}}
+.abertura__local{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.mapa-botao{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid rgba(197,164,114,.55);border-radius:99px;color:var(--ouro-claro);font:600 .95rem/1 var(--sans);text-decoration:none;white-space:nowrap;transition:background-color .3s,border-color .3s}
+.mapa-botao svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8}
+.mapa-botao:hover,.mapa-botao:focus-visible{background:rgba(197,164,114,.12);border-color:var(--ouro)}
 .quem__sub{font:600 1rem/1.4 var(--sans);letter-spacing:.02em}
 </style>
 <script>
@@ -76,7 +80,7 @@
         <span>Falar agora com a Dra. Cristiane no WhatsApp</span>
       </a>
       <p class="cta-nota" data-entra>Atendimento sigiloso · Centro do Rio e Região Metropolitana</p>
-      <p class="abertura__local" data-entra>Escritório no Centro do Rio · Av. Presidente Antônio Carlos, 615</p>
+      <p class="abertura__local" data-entra><span>Escritório no Centro do Rio · Av. Presidente Antônio Carlos, 615</span><a class="mapa-botao" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Presidente%20Ant%C3%B4nio%20Carlos%2C%20615%2C%20Centro%2C%20Rio%20de%20Janeiro%20RJ%2020020-010" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Ver no mapa</a></p>
     </div>
   </section>
 
@@ -279,6 +283,6 @@
 <script defer src="../vendor/DrawSVGPlugin.min.js"></script>
 <script defer src="../vendor/SplitText.min.js"></script>
 <script defer src="../vendor/lenis.min.js"></script>
-<script defer src="script.js?v=6"></script>
+<script defer src="script.js?v=7"></script>
 </body>
 </html>
