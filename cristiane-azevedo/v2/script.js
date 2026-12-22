@@ -249,6 +249,33 @@
           });
           el.addEventListener('pointerleave', () => { rx(0); ry(0); });
         });
+      } else if (document.documentElement.hasAttribute('data-v2')) {
+        /* Versão 2, celular e tablet: o 3D responde ao dedo e, nos blocos numerados, também à rolagem.
+           O dedo inclina o card na direção do toque (sem travar a rolagem); a rolagem dá uma leve
+           inclinação de perspectiva enquanto o bloco atravessa a tela. */
+        document.querySelectorAll('.frente, [data-habeas]').forEach(el => {
+          const st = { sx: 0, tx: 0, ty: 0 };
+          const aplica = () => gsap.set(el, { rotationX: st.sx + st.tx, rotationY: st.ty });
+          const tx = gsap.quickTo(st, 'tx', { duration: 0.5, ease: 'power3.out', onUpdate: aplica });
+          const ty = gsap.quickTo(st, 'ty', { duration: 0.5, ease: 'power3.out', onUpdate: aplica });
+          gsap.set(el, { transformPerspective: 800 });
+          const toque = e => {
+            const t = e.touches[0]; if (!t) return;
+            const r = el.getBoundingClientRect();
+            ty(gsap.utils.clamp(-1, 1, (t.clientX - r.left) / r.width - 0.5) * 12);
+            tx(-gsap.utils.clamp(-1, 1, (t.clientY - r.top) / r.height - 0.5) * 12);
+          };
+          el.addEventListener('touchstart', toque, { passive: true });
+          el.addEventListener('touchmove', toque, { passive: true });
+          el.addEventListener('touchend', () => { tx(0); ty(0); }, { passive: true });
+          el.addEventListener('touchcancel', () => { tx(0); ty(0); }, { passive: true });
+          if (el.classList.contains('frente')) {
+            ScrollTrigger.create({
+              trigger: el, start: 'top bottom', end: 'bottom top', scrub: true,
+              onUpdate: s => { st.sx = (0.5 - s.progress) * 14; aplica(); }
+            });
+          }
+        });
       }
       marcaPassos(0);
     });
